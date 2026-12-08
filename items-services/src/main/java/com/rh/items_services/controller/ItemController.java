@@ -20,7 +20,7 @@ public class ItemController{
     }
 
     @PostMapping(path = "/add")
-    @ResponseStatus
+    @ResponseStatus(HttpStatus.CREATED)
     public void addItem (@RequestBody ItemRequest itemRequest){
         this.itemService.addItem(itemRequest);
     }
