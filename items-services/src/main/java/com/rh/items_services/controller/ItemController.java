@@ -8,7 +8,7 @@ import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
 
-@RestControllerAdvice
+@RestController
 @RequestMapping("/api/items/v1")
 public class ItemController{
 
@@ -19,13 +19,13 @@ public class ItemController{
 
     }
 
-    @PostMapping
-    @ResponseStatus(HttpStatus.CREATED)
+    @PostMapping(path = "/add")
+    @ResponseStatus
     public void addItem (@RequestBody ItemRequest itemRequest){
         this.itemService.addItem(itemRequest);
     }
 
-    @GetMapping
+    @GetMapping(path = "/list")
     @ResponseStatus(HttpStatus.OK)
     public List<ItemResponse> getAllItems(){
         return this.itemService.getAllItems();
